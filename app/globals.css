@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+/* ============================================
+   PULSE DESIGN TOKENS
+   ============================================ */
+@layer base {
+  :root {
+    /* Warm Neutrals */
+    --color-warm-50:  #FAFAF8;
+    --color-warm-100: #F4F1EC;
+    --color-warm-200: #E8E4DF;
+    --color-warm-300: #D5CFC8;
+    --color-warm-400: #B8B0A8;
+    --color-warm-500: #928A80;
+    --color-warm-600: #6B6358;
+    --color-warm-700: #4A4440;
+    --color-warm-800: #302C28;
+    --color-warm-900: #1C1A18;
+
+    /* Semantic tokens */
+    --bg-canvas:      var(--color-warm-50);
+    --border-default: var(--color-warm-200);
+    --border-strong:  var(--color-warm-300);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+
+    /* Font families */
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'DM Mono', 'Fira Mono', monospace;
+
+    /* ============================================
+       LOTFOLIO TOY-STOCK PALETTE
+       ============================================ */
+    --lf-bg:           #FFF6E0;
+    --lf-bg-strong:    #FFE9B5;
+    --lf-ink:          #1A1410;
+    --lf-ink-soft:     #3D2E22;
+    --lf-paper:        #FFFFFF;
+
+    --lf-up:           #E53A3A;
+    --lf-up-soft:      #FFE3E3;
+    --lf-down:         #1E63D8;
+    --lf-down-soft:    #DCE8FF;
+    --lf-flat:         #6B6358;
+
+    --lf-coral:        #FF8A5C;
+    --lf-coral-deep:   #F0633C;
+    --lf-sky:          #6FB8FF;
+    --lf-sky-deep:     #4A95E8;
+    --lf-mint:         #7BD9A8;
+    --lf-mint-deep:    #54B889;
+    --lf-pink:         #FFB6C8;
+    --lf-pink-deep:    #F08AA8;
+    --lf-sun:          #FFD256;
+    --lf-sun-deep:     #F0B838;
+    --lf-grape:        #B49DF0;
+    --lf-grape-deep:   #8E76D2;
+
+    --lf-border-w:     2.5px;
+    --lf-shadow:       3px 3px 0 var(--lf-ink);
+    --lf-shadow-lg:    4px 4px 0 var(--lf-ink);
+    --lf-shadow-press: 1px 1px 0 var(--lf-ink);
+
+    --lf-radius-sm:    10px;
+    --lf-radius:       14px;
+    --lf-radius-lg:    18px;
+    --lf-radius-xl:    24px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body, #__next {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--lf-bg);
+    color: var(--lf-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-warm-300); border-radius: 3px; }
+}
+
+/* ============================================
+   LOTFOLIO COMPONENT CLASSES
+   ============================================ */
+
+/* Scoped base reset */
+.lf, .lf * { box-sizing: border-box; }
+.lf {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  color: var(--lf-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.lf .mono { font-family: 'DM Mono', monospace; letter-spacing: -0.02em; }
+.lf button { font-family: inherit; cursor: pointer; }
+
+/* Canvas */
+.lf-canvas {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255,210,86,0.55) 0, transparent 35%),
+    radial-gradient(circle at 88% 88%, rgba(255,138,92,0.35) 0, transparent 40%),
+    var(--lf-bg);
+  position: relative;
+}
+.lf-canvas::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.18;
+  background-image: radial-gradient(var(--lf-ink) 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+  mix-blend-mode: multiply;
+}
+.lf-canvas > * { position: relative; z-index: 1; }
+
+/* Brand bar */
+.lf-brand {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 18px 12px;
+}
+.lf-brand-mark {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--lf-coral), var(--lf-sun));
+  border: var(--lf-border-w) solid var(--lf-ink);
+  box-shadow: var(--lf-shadow-press);
+  display: grid; place-items: center; font-size: 20px;
+  flex-shrink: 0;
+}
+.lf-brand-text {
+  font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+  line-height: 1; display: flex; align-items: baseline; gap: 6px;
+}
+.lf-brand-text .ko { font-size: 12px; font-weight: 600; color: var(--lf-ink-soft); }
+
+/* Card */
+.lf-card {
+  background: var(--lf-paper);
+  border: var(--lf-border-w) solid var(--lf-ink);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow);
+  padding: 14px 16px;
+  position: relative;
+}
+.lf-card-lg { border-radius: var(--lf-radius-lg); box-shadow: var(--lf-shadow-lg); padding: 16px 18px; }
+
+.lf-card.coral  { background: linear-gradient(160deg, var(--lf-coral) 0%, var(--lf-coral-deep) 100%); color: #fff; }
+.lf-card.sky    { background: linear-gradient(160deg, var(--lf-sky) 0%, var(--lf-sky-deep) 100%); color: #fff; }
+.lf-card.mint   { background: linear-gradient(160deg, var(--lf-mint) 0%, var(--lf-mint-deep) 100%); color: #fff; }
+.lf-card.pink   { background: linear-gradient(160deg, var(--lf-pink) 0%, var(--lf-pink-deep) 100%); color: var(--lf-ink); }
+.lf-card.sun    { background: linear-gradient(160deg, var(--lf-sun) 0%, var(--lf-sun-deep) 100%); color: var(--lf-ink); }
+.lf-card.grape  { background: linear-gradient(160deg, var(--lf-grape) 0%, var(--lf-grape-deep) 100%); color: #fff; }
+
+/* Labels */
+.lf-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.9;
+}
+.lf-label-ko {
+  font-size: 11px; font-weight: 600; opacity: 0.75;
+}
+
+/* Buttons */
+.lf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px;
+  background: var(--lf-paper);
+  border: var(--lf-border-w) solid var(--lf-ink);
+  border-radius: var(--lf-radius-sm);
+  box-shadow: var(--lf-shadow-press);
+  font-weight: 700; font-size: 13px;
+  transition: transform 80ms, box-shadow 80ms;
+}
+.lf-btn:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--lf-ink); }
+.lf-btn.up    { background: var(--lf-up);    color: #fff; }
+.lf-btn.down  { background: var(--lf-down);  color: #fff; }
+.lf-btn.dark  { background: var(--lf-ink);   color: #fff; }
+.lf-btn.sun   { background: var(--lf-sun);   color: var(--lf-ink); }
+.lf-btn.coral { background: var(--lf-coral); color: #fff; }
+.lf-btn.lg    { height: 48px; font-size: 15px; padding: 0 18px; border-radius: var(--lf-radius); }
+.lf-btn.block { width: 100%; }
+
+/* Chips */
+.lf-chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 30px;
+  padding: 0 12px;
+  background: var(--lf-paper);
+  border: 2px solid var(--lf-ink);
+  border-radius: 9999px;
+  font-weight: 600; font-size: 12px; color: var(--lf-ink);
+  box-shadow: 2px 2px 0 var(--lf-ink);
+  white-space: nowrap;
+}
+.lf-chip.active { background: var(--lf-ink); color: var(--lf-bg); }
+
+/* Stock row */
+.lf-stock-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--lf-paper);
+  border: var(--lf-border-w) solid var(--lf-ink);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow-press);
+  padding: 10px 12px;
+}
+.lf-stock-avatar {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 2px solid var(--lf-ink);
+  display: grid; place-items: center;
+  font-size: 22px; flex-shrink: 0;
+}
+
+/* Price colors */
+.lf-up-text   { color: var(--lf-up); font-weight: 700; }
+.lf-down-text { color: var(--lf-down); font-weight: 700; }
+
+/* Bottom tab bar */
+.lf-tabbar {
+  position: sticky; bottom: 0;
+  background: var(--lf-paper);
+  border-top: var(--lf-border-w) solid var(--lf-ink);
+  padding: 10px 14px 22px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+  z-index: 30;
+}
+.lf-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 4px 0;
+  font-size: 10.5px; font-weight: 600; color: var(--lf-ink-soft);
+  background: transparent; border: 0;
+}
+.lf-tab-icon {
+  width: 42px; height: 36px; border-radius: 10px;
+  border: 2px solid var(--lf-ink); background: var(--lf-bg);
+  display: grid; place-items: center; font-size: 16px;
+  box-shadow: 2px 2px 0 var(--lf-ink);
+}
+.lf-tab.active .lf-tab-icon { background: var(--lf-sun); }
+.lf-tab.active { color: var(--lf-ink); }
+
+/* Section heading */
+.lf-h {
+  display: flex; align-items: baseline; gap: 8px; justify-content: space-between;
+  padding: 8px 18px 6px;
+}
+.lf-h-title { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+.lf-h-title .ko { font-weight: 500; font-size: 11.5px; color: var(--lf-ink-soft); margin-left: 6px; }
+.lf-h-link { font-size: 12px; font-weight: 600; color: var(--lf-ink-soft); }
+
+/* Badge */
+.lf-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700;
+  border: 1.5px solid currentColor; line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+.lf-badge.kr { color: #2A6FDB; background: #DCE8FF; }
+.lf-badge.us { color: #1F8A5B; background: #DCF5E5; }
+.lf-badge.warn { color: #C66400; background: #FFE3B8; }
+
+/* Banner */
+.lf-banner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--lf-sun);
+  border: var(--lf-border-w) solid var(--lf-ink);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow-press);
+}
+.lf-banner.alert { background: var(--lf-pink); }
+.lf-banner .lf-banner-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 2px solid var(--lf-ink); background: var(--lf-paper);
+  display: grid; place-items: center; font-size: 16px; flex-shrink: 0;
+}
+
+/* Scroll helpers */
+.lf-scroll { padding-bottom: 8px; }
+.lf-hscroll {
+  display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 10px;
+  scrollbar-width: none;
+}
+.lf-hscroll::-webkit-scrollbar { display: none; }
+
+/* Sparkline */
+.lf-spark { width: 56px; height: 22px; }
+
+/* Stack spacer */
+.lf-stack > * + * { margin-top: 10px; }
+
+/* Login */
+.lf-login {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255,210,86,0.65) 0, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(111,184,255,0.4) 0, transparent 45%),
+    radial-gradient(circle at 15% 90%, rgba(255,182,200,0.55) 0, transparent 45%),
+    var(--lf-bg);
+  display: flex; flex-direction: column; padding: 28px 22px 30px;
+}
+.lf-login-hero {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-top: 60px;
+}
+.lf-login-mark {
+  width: 100px; height: 100px; border-radius: 28px;
+  background: linear-gradient(150deg, var(--lf-coral), var(--lf-sun));
+  border: 3px solid var(--lf-ink);
+  box-shadow: 5px 5px 0 var(--lf-ink);
+  display: grid; place-items: center; font-size: 54px;
+  margin-bottom: 22px;
+  transform: rotate(-3deg);
+}
+.lf-login-title {
+  font-size: 38px; font-weight: 800; letter-spacing: -0.025em; line-height: 1;
+}
+.lf-login-sub {
+  margin-top: 12px; font-size: 14px; color: var(--lf-ink-soft);
+  font-weight: 500; text-align: center; line-height: 1.45;
+}
+
+/* Chart wrap */
+.lf-chart-wrap {
+  background: var(--lf-paper);
+  border: var(--lf-border-w) solid var(--lf-ink);
+  border-radius: var(--lf-radius-lg);
+  box-shadow: var(--lf-shadow);
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Order book */
+.lf-ob-row {
+  display: grid; grid-template-columns: 1fr 80px 1fr;
+  align-items: center; padding: 4px 0;
+  font-size: 13px; font-weight: 600;
+}
+.lf-ob-row .bar {
+  height: 22px; border-radius: 4px; display: flex; align-items: center;
+  padding: 0 8px; font-variant-numeric: tabular-nums;
+}
+.lf-ob-row .bar.ask { background: var(--lf-down-soft); color: var(--lf-down); justify-content: flex-end; margin-right: 4px; }
+.lf-ob-row .bar.bid { background: var(--lf-up-soft); color: var(--lf-up); justify-content: flex-start; margin-left: 4px; }
+.lf-ob-row .price-cell {
+  text-align: center; font-family: 'DM Mono', monospace;
+  font-weight: 700;
+}
+
+/* Segmented control */
+.lf-seg {
+  display: flex; padding: 4px; background: var(--lf-ink);
+  border-radius: 12px; gap: 4px;
+}
+.lf-seg button {
+  flex: 1; height: 32px; border: 0; background: transparent;
+  color: rgba(255,255,255,0.6); font-weight: 700; font-size: 12.5px;
+  border-radius: 8px;
+}
+.lf-seg button.active { background: var(--lf-sun); color: var(--lf-ink); }
+
+/* ── Responsive container-query toggle ──
+   .lf-rwd is the container.
+   .rwd-mobile shows below 1024px, .rwd-desktop above. */
+.lf-rwd {
+  container-type: inline-size;
+  container-name: lfrwd;
+  width: 100%;
+  height: 100%;
+  background: var(--lf-bg);
+}
+.rwd-mobile  { display: block; height: 100%; }
+.rwd-desktop { display: none;  height: 100%; }
+@container lfrwd (min-width: 1024px) {
+  .rwd-mobile  { display: none; }
+  .rwd-desktop { display: block; height: 100%; }
+}
